@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarrotPedia - Your Complete Carrot Guide</title>
+    <meta name="description" content="Explore carrot varieties, discover health benefits, learn growing tips, and master delicious recipes. Your complete carrot knowledge hub with an interactive quest system.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge">🥕 Your Complete Carrot Companion</span>
+            <h1>Wortel</h1>
+            <p>Explore varieties, master recipes, and unlock your carrot knowledge</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Quest Progress -->
+        <div class="quest-card">
+            <div class="quest-header">
+                <h3>Carrot Quest</h3>
+                <span class="quest-count"><span id="badge-count">0</span>/4 Badges</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="badges-grid">
+                <div class="badge-item locked" data-section="varieties">
+                    <div class="badge-icon">⭐</div>
+                    <span class="badge-name">Variety Explorer</span>
+                </div>
+                <div class="badge-item locked" data-section="health">
+                    <div class="badge-icon">🏆</div>
+                    <span class="badge-name">Health Guru</span>
+                </div>
+                <div class="badge-item locked" data-section="growing">
+                    <div class="badge-icon">🎖️</div>
+                    <span class="badge-name">Green Thumb</span>
+                </div>
+                <div class="badge-item locked" data-section="recipes">
+                    <div class="badge-icon">🏅</div>
+                    <span class="badge-name">Chef Apprentice</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tabs-list">
+                <button class="tab-trigger active" data-tab="varieties">
+                    <span>🌱</span>
+                    <span>Varieties</span>
+                </button>
+                <button class="tab-trigger" data-tab="health">
+                    <span>❤️</span>
+                    <span>Health</span>
+                </button>
+                <button class="tab-trigger" data-tab="growing">
+                    <span>📖</span>
+                    <span>Growing</span>
+                </button>
+                <button class="tab-trigger" data-tab="recipes">
+                    <span>👨‍🍳</span>
+                    <span>Recipes</span>
+                </button>
+            </div>
+
+            <!-- Varieties Tab -->
+            <div class="tab-content active" id="varieties">
+                <div class="grid grid-2">
+                    <div>
+                        <img src="assets/varieties.png" alt="Carrot varieties" style="width: 100%; border-radius: var(--radius); box-shadow: 0 4px 20px rgba(20, 15, 15, 0.08);">
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">Amazing Carrot Varieties</h2>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="card">
+                                <h3 class="text-xl font-semibold text-primary mb-2">Orange Carrots</h3>
+                                <p class="text-muted">The classic variety, rich in beta-carotene. Sweet flavor and crunchy texture. Perfect for snacking and cooking.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-xl font-semibold text-primary mb-2">Purple Carrots</h3>
+                                <p class="text-muted">Loaded with anthocyanins and antioxidants. Slightly peppery taste with a sweet finish. Stunning in salads.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-xl font-semibold text-primary mb-2">Yellow Carrots</h3>
+                                <p class="text-muted">Mild and sweet flavor. High in lutein for eye health. Great for roasting and soups.</p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-xl font-semibold text-primary mb-2">White Carrots</h3>
+                                <p class="text-muted">Subtle, delicate flavor. Low in pigments but still nutritious. Ideal for adding without color change.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Tab -->
+            <div class="tab-content" id="health">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold mb-4">Health Benefits</h2>
+                    <p class="text-xl text-muted">Discover why carrots are a nutritional powerhouse</p>
+                </div>
+                <div class="grid grid-3">
+                    <div class="card benefit-card">
+                        <div class="benefit-icon primary">❤️</div>
+                        <h3 class="text-xl font-semibold mb-2">Eye Health</h3>
+                        <p class="text-muted">Rich in beta-carotene, which converts to vitamin A, essential for good vision and preventing night blindness.</p>
+                    </div>
+                    <div class="card benefit-card">
+                        <div class="benefit-icon secondary">💚</div>
+                        <h3 class="text-xl font-semibold mb-2">Heart Health</h3>
+                        <p class="text-muted">High in fiber and antioxidants that help reduce cholesterol and support cardiovascular health.</p>
+                    </div>
+                    <div class="card benefit-card">
+                        <div class="benefit-icon accent">🛡️</div>
+                        <h3 class="text-xl font-semibold mb-2">Immune System</h3>
+                        <p class="text-muted">Packed with vitamins C and K, plus antioxidants that strengthen your immune response.</p>
+                    </div>
+                    <div class="card benefit-card">
+                        <div class="benefit-icon primary">✨</div>
+                        <h3 class="text-xl font-semibold mb-2">Skin Health</h3>
+                        <p class="text-muted">Beta-carotene protects skin from sun damage and promotes healthy, glowing skin.</p>
+                    </div>
+                    <div class="card benefit-card">
+                        <div class="benefit-icon secondary">🌿</div>
+                        <h3 class="text-xl font-semibold mb-2">Digestive Health</h3>
+                        <p class="text-muted">High fiber content promotes healthy digestion and feeds beneficial gut bacteria.</p>
+                    </div>
+                    <div class="card benefit-card">
+                        <div class="benefit-icon accent">⚖️</div>
+                        <h3 class="text-xl font-semibold mb-2">Weight Management</h3>
+                        <p class="text-muted">Low in calories, high in fiber - perfect for satisfying snacks that support healthy weight.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Growing Tab -->
+            <div class="tab-content" id="growing">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold mb-4">Growing Your Own Carrots</h2>
+                    <p class="text-xl text-muted">From seed to harvest - your complete growing guide</p>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card" style="padding: 2rem;">
+                        <h3 class="text-2xl font-semibold mb-6">Planting Tips</h3>
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Choose the Right Time</h4>
+                                <p class="text-muted">Plant 2-3 weeks before the last spring frost. Carrots prefer cool weather.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Prepare the Soil</h4>
+                                <p class="text-muted">Loose, well-draining soil is crucial. Remove rocks and break up clumps to 12 inches deep.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Proper Spacing</h4>
+                                <p class="text-muted">Plant seeds 1/4 inch deep, 2-3 inches apart in rows 12-18 inches apart.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Keep Moist</h4>
+                                <p class="text-muted">Water regularly to keep soil moist but not waterlogged. Germination takes 1-3 weeks.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 2rem;">
+                        <h3 class="text-2xl font-semibold mb-6">Care & Harvest</h3>
+                        <div class="step-item">
+                            <div class="step-icon">🌱</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Thin Seedlings</h4>
+                                <p class="text-muted">Once seedlings are 2 inches tall, thin to 3-4 inches apart for best growth.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">🌱</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Mulch</h4>
+                                <p class="text-muted">Apply mulch to retain moisture and prevent weeds. Keep the area weed-free.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">🌱</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Monitor Growth</h4>
+                                <p class="text-muted">Carrots are ready in 60-80 days. Check size by gently brushing away soil at the top.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-icon">🌱</div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Harvest Time</h4>
+                                <p class="text-muted">Harvest when carrots reach desired size. Loosen soil first, then pull gently by the greens.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pro-tips">
+                    <h3 class="text-2xl font-semibold mb-4">Pro Tips 🌱</h3>
+                    <div class="tips-grid">
+                        <p>• Add compost for nutrient-rich soil</p>
+                        <p>• Avoid fresh manure (causes forked roots)</p>
+                        <p>• Succession plant every 3 weeks for continuous harvest</p>
+                        <p>• Store in cool, humid conditions for months</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipes Tab -->
+            <div class="tab-content" id="recipes">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold mb-4">Delicious Recipes</h2>
+                    <p class="text-xl text-muted">Click each card to reveal ingredients and cooking details</p>
+                </div>
+                <div class="grid grid-2">
+                    <!-- Recipe 1 -->
+                    <div class="recipe-card" onclick="this.classList.toggle('flipped')">
+                        <div class="recipe-card-inner">
+                            <div class="recipe-card-front card">
+                                <img src="assets/soup.png" alt="Carrot Soup" class="recipe-img">
+                                <div class="recipe-info">
+                                    <h3 class="text-xl font-bold mb-2">Creamy Carrot Soup</h3>
+                                    <p class="text-muted" style="font-size: 0.875rem;">A velvety smooth soup with hints of ginger and coconut milk</p>
+                                    <div class="recipe-meta">
+                                        <div class="recipe-meta-item">🕐 30 min</div>
+                                        <div class="recipe-meta-item">👥 4</div>
+                                        <span class="difficulty-badge">👨‍🍳 Easy</span>
+                                    </div>
+                                    <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1rem; font-weight: 500;">Click to see ingredients →</p>
+                                </div>
+                            </div>
+                            <div class="recipe-card-back">
+                                <h3 class="text-xl font-bold mb-4">Ingredients</h3>
+                                <ul class="ingredients-list">
+                                    <li>1 lb carrots, chopped</li>
+                                    <li>1 onion, diced</li>
+                                    <li>2 cloves garlic</li>
+                                    <li>1 can coconut milk</li>
+                                    <li>2 cups vegetable broth</li>
+                                    <li>1 inch fresh ginger</li>
+                                    <li>Salt and pepper to taste</li>
+                                    <li>Fresh herbs for garnish</li>
+                                </ul>
+                                <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1.5rem; font-weight: 500;">Click to flip back</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="recipe-card" onclick="this.classList.toggle('flipped')">
+                        <div class="recipe-card-inner">
+                            <div class="recipe-card-front card">
+                                <img src="assets/cake.png" alt="Carrot Cake" class="recipe-img">
+                                <div class="recipe-info">
+                                    <h3 class="text-xl font-bold mb-2">Classic Carrot Cake</h3>
+                                    <p class="text-muted" style="font-size: 0.875rem;">Moist and flavorful cake with cream cheese frosting</p>
+                                    <div class="recipe-meta">
+                                        <div class="recipe-meta-item">🕐 1 hour</div>
+                                        <div class="recipe-meta-item">👥 8</div>
+                                        <span class="difficulty-badge">👨‍🍳 Medium</span>
+                                    </div>
+                                    <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1rem; font-weight: 500;">Click to see ingredients →</p>
+                                </div>
+                            </div>
+                            <div class="recipe-card-back">
+                                <h3 class="text-xl font-bold mb-4">Ingredients</h3>
+                                <ul class="ingredients-list">
+                                    <li>2 cups grated carrots</li>
+                                    <li>2 cups all-purpose flour</li>
+                                    <li>1 cup sugar</li>
+                                    <li>4 eggs</li>
+                                    <li>1 cup vegetable oil</li>
+                                    <li>2 tsp cinnamon</li>
+                                    <li>1 tsp baking soda</li>
+                                    <li>1/2 cup chopped walnuts</li>
+                                    <li>Cream cheese frosting</li>
+                                </ul>
+                                <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1.5rem; font-weight: 500;">Click to flip back</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 3 -->
+                    <div class="recipe-card" onclick="this.classList.toggle('flipped')">
+                        <div class="recipe-card-inner">
+                            <div class="recipe-card-front card">
+                                <img src="assets/roasted.png" alt="Roasted Carrots" class="recipe-img">
+                                <div class="recipe-info">
+                                    <h3 class="text-xl font-bold mb-2">Honey Roasted Carrots</h3>
+                                    <p class="text-muted" style="font-size: 0.875rem;">Caramelized carrots with a sweet and savory glaze</p>
+                                    <div class="recipe-meta">
+                                        <div class="recipe-meta-item">🕐 25 min</div>
+                                        <div class="recipe-meta-item">👥 4</div>
+                                        <span class="difficulty-badge">👨‍🍳 Easy</span>
+                                    </div>
+                                    <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1rem; font-weight: 500;">Click to see ingredients →</p>
+                                </div>
+                            </div>
+                            <div class="recipe-card-back">
+                                <h3 class="text-xl font-bold mb-4">Ingredients</h3>
+                                <ul class="ingredients-list">
+                                    <li>2 lbs carrots, peeled</li>
+                                    <li>3 tbsp honey</li>
+                                    <li>2 tbsp olive oil</li>
+                                    <li>2 tbsp butter</li>
+                                    <li>Fresh thyme</li>
+                                    <li>Salt and pepper</li>
+                                    <li>Chopped parsley</li>
+                                </ul>
+                                <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1.5rem; font-weight: 500;">Click to flip back</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 4 -->
+                    <div class="recipe-card" onclick="this.classList.toggle('flipped')">
+                        <div class="recipe-card-inner">
+                            <div class="recipe-card-front card">
+                                <img src="assets/juice.png" alt="Carrot Juice" class="recipe-img">
+                                <div class="recipe-info">
+                                    <h3 class="text-xl font-bold mb-2">Fresh Carrot Juice</h3>
+                                    <p class="text-muted" style="font-size: 0.875rem;">Refreshing and nutritious morning boost</p>
+                                    <div class="recipe-meta">
+                                        <div class="recipe-meta-item">🕐 10 min</div>
+                                        <div class="recipe-meta-item">👥 2</div>
+                                        <span class="difficulty-badge">👨‍🍳 Easy</span>
+                                    </div>
+                                    <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1rem; font-weight: 500;">Click to see ingredients →</p>
+                                </div>
+                            </div>
+                            <div class="recipe-card-back">
+                                <h3 class="text-xl font-bold mb-4">Ingredients</h3>
+                                <ul class="ingredients-list">
+                                    <li>6 large carrots</li>
+                                    <li>1 apple</li>
+                                    <li>1 inch fresh ginger</li>
+                                    <li>1/2 lemon, juiced</li>
+                                    <li>Ice cubes</li>
+                                </ul>
+                                <p style="color: var(--primary); font-size: 0.75rem; margin-top: 1.5rem; font-weight: 500;">Click to flip back</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>🥕 CarrotPedia - Your Complete Carrot Knowledge Hub</p>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem;">Explore, learn, and unlock achievements on your carrot journey</p>
+    </footer>
+
+
+    <script src="script.js">
+        // Quest Progress Tracking
+        const visitedSections = new Set();
+        const badges = document.querySelectorAll('.badge-item');
+        const progressFill = document.getElementById('progress-fill');
+        const badgeCount = document.getElementById('badge-count');
+        
+        function unlockBadge(section) {
+            if (visitedSections.has(section)) return;
+            
+            visitedSections.add(section);
+            const badge = document.querySelector(`.badge-item[data-section="${section}"]`);
+            if (badge) {
+                badge.classList.remove('locked');
+                badge.classList.add('unlocked');
+            }
+            
+            // Update progress
+            const progress = (visitedSections.size / 4) * 100;
+            progressFill.style.width = progress + '%';
+            badgeCount.textContent = visitedSections.size;
+        }
+    
+        // Tab Switching
+        const tabTriggers = document.querySelectorAll('.tab-trigger');
+        const tabContents = document.querySelectorAll('.tab-content');
+    
+        tabTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const tabName = trigger.dataset.tab;
+                
+                // Remove active class from all triggers and contents
+                tabTriggers.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked trigger and corresponding content
+                trigger.classList.add('active');
+                document.getElementById(tabName).classList.add('active');
+                
+                // Unlock badge for this section
+                unlockBadge(tabName);
+            });
+        });
+    
+        // Unlock first badge on load
+        unlockBadge('varieties');
+    </script>
+</body>
+</html>
